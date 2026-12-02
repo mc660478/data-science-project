@@ -1,42 +1,71 @@
-# Macao Residential Property Price Index: Q3 Comparison, 2020–2025
+# Penguin Measurements: Comparing Three Antarctic Species
 
-# Research question
-How did Macao's overall residential property price index change between the third quarters of 2020 and 2025?
+A small exploratory data analysis project for my data science portfolio.
 
-# Dataset source and usage
-The six values in this project are transcribed from the Macao Statistics and Census Service (DSEC), *Residential Property Price Index, July–September 2025*. The report includes a comparison table of third-quarter values for 2020–2024 and reports the Q3 2025 overall index in the same publication.
+## Research question
 
-Official source:
-https://www.dsec.gov.mo/getAttachment/bde05008-86a7-4395-a616-c5c54ad617bb/E_IPH_FR_2025_M09.aspx
+How do body mass and flipper length differ among the three penguin species
+(Adelie, Chinstrap, Gentoo) in this dataset?
 
-The index is based on 2011 = 100. This project retains attribution to DSEC. Check the source publisher's terms before reusing the original material.
+## Dataset source and permissions
 
-# Methods and tools
-- Python
-- pandas for organizing the data and calculating percentage changes
-- Matplotlib for two visualizations
-- Descriptive comparison of the third-quarter index from 2020 to 2025
+`penguins.csv` comes from the public **palmerpenguins** dataset, collected by
+Dr. Kristen Gorman at the Palmer Station Long-Term Ecological Research site in
+Antarctica. It is openly available in the official repository
+(https://github.com/allisonhorst/palmerpenguins) under a **CC0 licence**
+(no permission needed, attribution appreciated). I downloaded the CSV from the
+repository's `inst/extdata/penguins.csv` file on 2026-12-02.
 
-# Key findings
-- The index changed only slightly from 269.0 in Q3 2020 to 269.3 in Q3 2021.
-- It then declined in each of the following Q3 observations, reaching 191.6 in Q3 2025.
-- The Q3 2025 index was about 28.8% lower than the Q3 2020 index.
+## Methods and tools
 
-These are descriptive findings; they do not establish the causes of price changes.
+- Python (pandas) to load the data and drop rows with missing measurements
+- Matplotlib for the two charts (a boxplot and a scatter plot)
+- Jupyter Notebook for the whole analysis (`analysis.ipynb`)
 
-# One limitation
-The project uses only six observations of an overall price index. It does not include household income, mortgage costs, transaction-level prices, or differences between property types. Therefore, it cannot directly measure housing affordability.
+## Key findings
 
-# Files
-- `project.ipynb`: reproducible analysis and code
-- `requirements.txt`: Python packages needed to run the notebook
-- `figures/property_price_index_trend.png`: trend visualization
-- `figures/q3_year_on_year_change.png`: percentage-change visualization
+After cleaning, 342 of the 344 records are complete (Adelie 151, Gentoo 123,
+Chinstrap 68):
 
-# How to run
-1. Install Python 3 and Jupyter Notebook (or use Google Colab).
-2. Install dependencies with `pip install -r requirements.txt`.
-3. Open `project.ipynb`.
-4. Run all cells from top to bottom.
+| species   | mean body mass (g) | mean flipper length (mm) | mean bill length (mm) |
+|-----------|-------------------:|-------------------------:|----------------------:|
+| Adelie    | 3700.7             | 190.0                    | 38.8                  |
+| Chinstrap | 3733.1             | 195.8                    | 48.8                  |
+| Gentoo    | 5076.0             | 217.2                    | 47.5                  |
 
-The data values are included in the notebook, so the analysis does not require a separate download to run. If you update the data, verify the values against the latest DSEC publication and update the source citation.
+- Gentoo penguins are clearly the heaviest and have the longest flippers
+  (about 37% heavier and 27 mm longer flippers than Adelie).
+- Adelie and Chinstrap have very similar body mass, but Chinstrap bills are
+  about 10 mm longer on average. The scatter plot shows the three species
+  separate quite cleanly, especially Gentoo.
+
+## One limitation
+
+These penguins were sampled around Palmer Station (islands: Torgersen, Dream,
+Biscoe) between 2007 and 2009. The patterns describe this sample and period
+only and may not apply to other colonies or years.
+
+## How to run the analysis
+
+1. Install Python 3 and the dependencies:
+
+   ```
+   pip install -r requirements.txt
+   ```
+
+2. Get the data: download `penguins.csv` from the
+   [palmerpenguins repository](https://github.com/allisonhorst/palmerpenguins/blob/main/inst/extdata/penguins.csv)
+   and put it in the same folder as the notebook (a copy is included here).
+
+3. Open `analysis.ipynb` in Jupyter Notebook (or JupyterLab) and run all cells
+   in order. The two charts in `figures/` are produced by cells in section 4.
+
+### Files
+
+```
+analysis.ipynb        the analysis notebook (already run, outputs included)
+penguins.csv          the raw public dataset
+requirements.txt      Python dependencies
+figures/              the two charts saved as PNG
+semester-project-macao/   my earlier separate analysis (Macao housing price index)
+```
