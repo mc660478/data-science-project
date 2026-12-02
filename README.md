@@ -13,8 +13,8 @@ How do body mass and flipper length differ among the three penguin species
 Dr. Kristen Gorman at the Palmer Station Long-Term Ecological Research site in
 Antarctica. It is openly available in the official repository
 (https://github.com/allisonhorst/palmerpenguins) under a **CC0 licence**
-(no permission needed, attribution appreciated). I downloaded the CSV from the
-repository's `inst/extdata/penguins.csv` file on 2026-12-02.
+(no permission needed, attribution appreciated). The copy here was downloaded
+from the repository's `inst/extdata/penguins.csv` file on 2026-12-02.
 
 ## Methods and tools
 
