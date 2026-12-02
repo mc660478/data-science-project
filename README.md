@@ -4,8 +4,8 @@ A small exploratory data analysis project for my data science portfolio.
 
 ## Research question
 
-How do body mass and flipper length differ among the three penguin species
-(Adelie, Chinstrap, Gentoo) in this dataset?
+How do body mass, flipper length and bill length differ among the three
+penguin species (Adelie, Chinstrap, Gentoo) in this dataset?
 
 ## Dataset source and permissions
 
@@ -36,8 +36,8 @@ Chinstrap 68):
 - Gentoo penguins are clearly the heaviest and have the longest flippers
   (about 37% heavier and 27 mm longer flippers than Adelie).
 - Adelie and Chinstrap have very similar body mass, but Chinstrap bills are
-  about 10 mm longer on average. The scatter plot shows the three species
-  separate quite cleanly, especially Gentoo.
+  about 10 mm longer on average. In the scatter plot Gentoo separates cleanly,
+  while Adelie and Chinstrap overlap on flipper length and differ on bill length.
 
 ## One limitation
 
